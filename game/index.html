@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Duel — a lantern-court card game</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<main id="stage">
+  <div id="felt"></div>
+  <div id="embers" aria-hidden="true"></div>
+
+  <header id="hud">
+    <div class="fighter" id="keeperHud">
+      <div class="face keeper-face" aria-hidden="true"><span class="eye l"></span><span class="eye r"></span><span class="mouth"></span></div>
+      <div class="fighter-meta">
+        <div class="name">THE KEEPER</div>
+        <div class="hpbar"><div class="hpfill keeper" id="keeperHpFill"></div><span class="hptext" id="keeperHpText">20 / 20</span></div>
+        <div class="charges" id="keeperCharges" title="Lantern charge"></div>
+      </div>
+      <div class="intent" id="keeperIntent">guarding…</div>
+    </div>
+
+    <div id="banner">
+      <div id="roundLabel">ROUND 1</div>
+      <div id="message">Choose a card to strike.</div>
+      <div id="cycleHint" title="Suit cycle">
+        <span class="suit-ember">◆ Ember</span> beats <span class="suit-thorn">▲ Thorn</span> beats
+        <span class="suit-tide">● Tide</span> beats <span class="suit-ember">◆ Ember</span>
+        · <span class="suit-star">★ Star</span> is wild
+      </div>
+    </div>
+
+    <div class="fighter" id="playerHud">
+      <div class="fighter-meta right">
+        <div class="name">YOU · LANTERN BEARER</div>
+        <div class="hpbar"><div class="hpfill player" id="playerHpFill"></div><span class="hptext" id="playerHpText">20 / 20</span></div>
+        <div class="charges right" id="playerCharges" title="Lantern charge"></div>
+      </div>
+      <div class="face player-face" aria-hidden="true"><span class="eye l"></span><span class="eye r"></span><span class="mouth"></span></div>
+    </div>
+  </header>
+
+  <section id="table">
+    <div id="keeperHand" class="hand-row opp" aria-label="The Keeper's hand"></div>
+
+    <div id="arena">
+      <div class="pile" id="deckPile"><div class="card-back mini"></div><span id="deckCount">deck</span></div>
+      <div class="slot" id="keeperSlot"><span class="slot-label">KEEPER PLAYS</span></div>
+      <div id="versus">VS</div>
+      <div class="slot" id="playerSlot"><span class="slot-label">YOU PLAY</span></div>
+      <div class="pile" id="discardPile"><div class="card-back mini dim"></div><span id="discardCount">spent</span></div>
+    </div>
+
+    <div id="controls">
+      <button id="flareBtn" type="button">🔥 FLARE <small>spend 3 charge · +4 power</small></button>
+      <div id="keysHint">Click a card or press <b>1–5</b> · <b>F</b> flare · <b>M</b> mute · <b>R</b> restart</div>
+      <button id="muteBtn" type="button">♪ sound on</button>
+    </div>
+
+    <div id="playerHand" class="hand-row you" aria-label="Your hand"></div>
+  </section>
+
+  <section id="overlay">
+    <div class="panel" id="titlePanel">
+      <div class="crest" aria-hidden="true"><span class="crest-flame">◆</span></div>
+      <h1>EMBERFALL<br><span>DUEL</span></h1>
+      <p class="tagline">One card. One answer. The lantern decides.</p>
+      <div class="rules">
+        <p>Play a card — the Keeper answers. Higher power wins the clash and
+           the loser takes the difference as damage. Both start at <b>20 life</b>.</p>
+        <p><span class="suit-ember">◆ Ember</span> beats <span class="suit-thorn">▲ Thorn</span> beats
+           <span class="suit-tide">● Tide</span> beats <span class="suit-ember">◆ Ember</span> (+3 power).
+           <span class="suit-star">★ Star</span> is wild: +2 against everything, beaten by nothing.</p>
+        <p>Winning earns <b>lantern charge</b>. Spend 3 on a <b>Flare</b> for +4 power.
+           A <b>Crown (10)</b> that wins heals you 2; a <b>Spark (1)</b> that loses steals charge.
+           Watch what suit the Keeper is guarding — that is where his hand is strong.</p>
+      </div>
+      <button id="startBtn" type="button">▶ &nbsp;LIGHT THE LANTERN</button>
+      <p class="fineprint">Mouse or keys 1–5 · F flare · R restart · M mute</p>
+    </div>
+
+    <div class="panel hidden" id="endPanel">
+      <div class="crest" id="endCrest" aria-hidden="true">★</div>
+      <h1 id="endTitle">VICTORY</h1>
+      <p class="tagline" id="endLine">The lantern burns for you.</p>
+      <div class="final-stats" id="endStats"></div>
+      <button id="againBtn" type="button">↻ &nbsp;DUEL AGAIN</button>
+      <p class="fineprint">Press R or Enter</p>
+    </div>
+  </section>
+
+  <div id="toast" aria-live="polite"></div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
